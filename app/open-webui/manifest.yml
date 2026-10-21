@@ -11,7 +11,7 @@ description: |
   local models via Ollama, multi-user management, RAG, web search, and rich
   conversation management.
 installCmdSteps:
-  - mise x python@3.11 -- pip install open-webui==0.9.6
+  - mise x python@3.12 -- pip install open-webui==0.9.6
   - |
     os services create-custom \
       --type application \
@@ -21,13 +21,13 @@ installCmdSteps:
       --auto-create-mapping true \
       --auto-start true \
       --auto-restart true \
-      --start-command "mise x python@3.11 -- open-webui serve" \
+      --start-command "mise x python@3.12 -- open-webui serve" \
       --mapping-hostname %installHostname% \
       --mapping-path %installUrlPath%
 uninstallCmdSteps:
-  - mise x python@3.11 -- pip install pip-autoremove
-  - mise x python@3.11 -- pip-autoremove open-webui -y
-  - mise x python@3.11 -- pip uninstall pip-autoremove -y
+  - mise x python@3.12 -- pip install pip-autoremove
+  - mise x python@3.12 -- pip-autoremove open-webui -y
+  - mise x python@3.12 -- pip uninstall pip-autoremove -y
   - install_packages -qqy jq
   - |
     os services get |

@@ -12,6 +12,17 @@ feat(adminer): update to 6.1.2 and enable the pgsql module on PHP 8.2
 feat(passbolt): pin passbolt_api v5.17.0
 feat(umami): pin umami v3.4.0 and follow the catalog PostgreSQL default
 feat(uptime-kuma): pin 2.5.6 and move to Node 24
+feat(evolution-api): follow the catalog PostgreSQL and Redis defaults
+feat(drupal): move to MariaDB 11.4
+feat(adobeCommerce): move to MariaDB 11.4 and PHP 8.4
+feat(wordpress): move to PHP 8.3
+feat(joomla): move to PHP 8.3
+feat(opencart): move to PHP 8.3
+feat(openmage): move to PHP 8.3
+feat(open-webui): move to Python 3.12
+  - The pinned open-webui 0.9.6 requires Python >=3.11,<3.13 on PyPI; 3.13 broke install, serve, and uninstall
+feat(typebot): move to Node 24
+feat(laravel): move to PHP 8.3
 ci: read the fork marketplace catalog in the test job
 
 # 2026-09-28

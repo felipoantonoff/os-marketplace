@@ -6,7 +6,7 @@ name: Laravel
 type: framework
 description: Laravel is a web application framework with expressive, elegant syntax. We've already laid the foundation — freeing you to create without sweating the small things.
 services:
-  - php:8.2
+  - php:8.3
   - mariadb
 mappings:
   - path: /
@@ -17,7 +17,7 @@ installCmdSteps:
   - curl -skL -o /app/composer-setup.php https://getcomposer.org/installer
   - php /app/composer-setup.php --install-dir=/usr/local/bin --filename=composer
   - rm -rf /app/composer-setup.php
-  - os runtime php update -n '%installHostname%' -v 8.2
+  - os runtime php update -n '%installHostname%' -v 8.3
   - os db create -n 'laravelDb_%installUuid%' -t mysql
   - os db create-user -n 'laravelDb_%installUuid%' -t mysql -u 'laravelUser_%installUuid%' -p '%installRandomPassword%' -r all
   - mkdir -p /app/laravel-%installHostname%-%installUuid%/

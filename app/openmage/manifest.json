@@ -5,7 +5,7 @@
   "name": "OpenMage",
   "type": "app",
   "description": "OpenMage allows merchants already using an e-commerce site under Magento 1 to continue using a secure and stable Magento platform while remaining PCI compliant.",
-  "services": ["php:8.2", "mariadb"],
+  "services": ["php:8.3", "mariadb"],
   "mappings": [
     {
       "path": "/",
@@ -786,7 +786,7 @@
     "curl -skL -o /app/composer-setup.php https://getcomposer.org/installer",
     "php /app/composer-setup.php --install-dir=/usr/local/bin --filename=composer",
     "rm -rf /app/composer-setup.php",
-    "os runtime php update -n '%installHostname%' -v 8.2",
+    "os runtime php update -n '%installHostname%' -v 8.3",
     "os vhost mapping create -n '%installHostname%' -p '%installUrlPath%' -t service -v php >/dev/null 2>&1 || true",
     "composer init --name=openmage/openmage -d %installDirectory% -n -q",
     "composer config minimum-stability dev -f %installDirectory%/composer.json -q",

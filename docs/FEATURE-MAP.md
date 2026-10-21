@@ -11,7 +11,7 @@ A user installs an application, framework, or stack from the Infinite OS marketp
 **Flow:**
 
 1. `app/wordpress/manifest.json` — example entry point: declares `name`, `slugs`, `type`, `services`, `dataFields`, `mappings`, `installCmdSteps` (every catalog item under `app/`, `framework/`, `stack/` follows this shape)
-2. `app/wordpress/manifest.json` (`services`) — Infinite OS installs dependencies first, e.g. `php:8.2`, `mariadb`
+2. `app/wordpress/manifest.json` (`services`) — Infinite OS installs dependencies first, e.g. `php:8.3`, `mariadb`
 3. `app/wordpress/manifest.json` (`dataFields`) — the installer prompts for these values; `%name%` placeholders in commands are replaced at install time
 4. `app/wordpress/assets/htaccess.txt` — copied into the installation via `%marketplaceCatalogItemAssetsDirPath%` during step 5
 5. `app/wordpress/manifest.json` (`installCmdSteps`) — shell commands run in order (WP-CLI download, `os db create`, `wp core install`)
