@@ -13,13 +13,13 @@ mappings:
     targetType: service
     targetValue: php
 installCmdSteps:
-  - wget "https://github.com/vrana/adminer/releases/download/v5.3.0/adminer-5.3.0.php" -O %installDirectory%/index.php
+  - wget "https://github.com/vrana/adminer/releases/download/v6.1.2/adminer-6.1.2.php" -O %installDirectory%/index.php
   - wget "https://raw.githubusercontent.com/vrana/adminer/refs/heads/main/designs/pepa-linha/adminer.css" -O %installDirectory%/adminer.css
   - |
     if [[ -d /etc/postgresql/ ]]; then
       sed -i.backup 's/local.*all.*all.*peer/local all all md5/' /etc/postgresql/*/main/pg_hba.conf
       os services update --name postgresql --status restart
-      os runtime php update-module --hostname %installHostname% --name pgsql --version 7.4 --status true
+      os runtime php update-module --hostname %installHostname% --name pgsql --version 8.2 --status true
     fi
   - os services update --name php --status restart
 uninstallFileNames:

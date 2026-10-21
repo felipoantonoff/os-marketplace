@@ -6,10 +6,10 @@ name: Umami
 type: app
 description: Umami is a self-hosted analytics platform. It provides a user-friendly interface to monitor your website traffic.
 services:
-  - postgresql:16
+  - postgresql
 installCmdSteps:
   - git config --global --add safe.directory %installDirectory%/
-  - git clone https://github.com/umami-software/umami.git %installDirectory%/
+  - git clone --branch v3.4.0 --depth 1 https://github.com/umami-software/umami.git %installDirectory%/
   - cp -u %marketplaceCatalogItemAssetsDirPath%/start_umami.sh /app/
   - sed -i 's|install_dir|%installDirectory%|g' /app/start_umami.sh
   - chown nobody:nogroup /app/start_umami.sh

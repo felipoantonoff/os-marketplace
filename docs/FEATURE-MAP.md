@@ -54,7 +54,7 @@ A nightly job installs every eligible catalog item into a fresh Infinite OS cont
 **Flow:**
 
 1. `.github/workflows/ci-marketplace.yml` (`discover` job) — parses every manifest under `app/`, `framework/`, `stack/`, resolves `dataFields` values, builds a test matrix, skips items without slugs or missing secrets
-2. `.github/workflows/ci-marketplace.yml` (`test` job) — pulls the latest `goinfinite/os` Docker image, starts a container, runs `os mktplace install -s <slug>` inside it
+2. `.github/workflows/ci-marketplace.yml` (`test` job) — checks out the repository, pulls the latest `goinfinite/os` Docker image, starts a container with the checkout mounted read-only at `/infinite/marketplace`, and runs `os mktplace install -s <slug>` inside it
 3. `app|framework|stack/<item>/manifest.(json|yml|yaml)` — the manifest under test; its `installCmdSteps` execute inside the container
 4. `.github/workflows/ci-marketplace.yml` (`report` job) — downloads result artifacts, writes a PASS/FAIL/SKIP table to the job summary, fails the run on any install failure
 

@@ -13,11 +13,11 @@ mappings:
     targetValue: node
 installCmdSteps:
   - git config --global --add safe.directory %installDirectory%
-  - git clone https://github.com/louislam/uptime-kuma.git %installDirectory%
+  - git clone --branch 2.5.6 --depth 1 https://github.com/louislam/uptime-kuma.git %installDirectory%
   - echo 'UPTIME_KUMA_DB_TYPE=sqlite' >%installDirectory%/.env
-  - cd %installDirectory% && mise x node@20 -- npm run setup
+  - cd %installDirectory% && mise x node@24 -- npm run setup
   - chown -R nobody:nogroup %installDirectory%
-  - os services create-installable --name node --port-bindings 3001/ws --version 20 --auto-create-mapping false --auto-start true --auto-restart true --startup-file %installDirectory%/server/server.js --working-dir %installDirectory%
+  - os services create-installable --name node --port-bindings 3001/ws --version 24 --auto-create-mapping false --auto-start true --auto-restart true --startup-file %installDirectory%/server/server.js --working-dir %installDirectory%
 uninstallCmdSteps:
   - install_packages -qq jq
   - mkdir -p /app/.trash/uptime-kuma-%installHostname%-%installUuid%

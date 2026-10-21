@@ -3,6 +3,17 @@
 ## v2
 ```
 
+# 2026-10-21
+
+feat(adminer): update to 6.1.2 and enable the pgsql module on PHP 8.2
+  - The release asset URL and the context file move to v6.1.2
+  - The PHP vhost template binds lsphp82; the old 7.4 module step failed when PostgreSQL was present
+
+feat(passbolt): pin passbolt_api v5.17.0
+feat(umami): pin umami v3.4.0 and follow the catalog PostgreSQL default
+feat(uptime-kuma): pin 2.5.6 and move to Node 24
+ci: read the fork marketplace catalog in the test job
+
 # 2026-09-28
 
 fix: set GOMEMLIMIT for marketplace PocketBase instances

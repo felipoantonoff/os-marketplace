@@ -210,6 +210,9 @@ jobs:
       fail-fast: false
       max-parallel: 4
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Get latest OS version
         id: os-version
         run: |
@@ -243,6 +246,7 @@ jobs:
             ${add_host_flag} \
             --env "PRIMARY_VHOST=${CI_DOMAIN}" \
             --env "LOG_LEVEL=debug" \
+            --volume "${GITHUB_WORKSPACE}:/infinite/marketplace:ro" \
             docker.io/goinfinite/os:${OS_TAG}
       - name: Wait for container readiness
         env:
