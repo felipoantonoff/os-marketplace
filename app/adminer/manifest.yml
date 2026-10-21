@@ -19,7 +19,7 @@ installCmdSteps:
     if [[ -d /etc/postgresql/ ]]; then
       sed -i.backup 's/local.*all.*all.*peer/local all all md5/' /etc/postgresql/*/main/pg_hba.conf
       os services update --name postgresql --status restart
-      os runtime php update-module --hostname %installHostname% --name pgsql --version 8.2 --status true
+      os runtime php update-module --hostname %installHostname% --name pgsql --version 8.5 --status true
     fi
   - os services update --name php --status restart
 uninstallFileNames:
