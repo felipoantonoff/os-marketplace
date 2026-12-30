@@ -13,7 +13,7 @@ mappings:
     targetType: service
     targetValue: php
 installCmdSteps:
-  - wget "https://github.com/vrana/adminer/releases/download/v6.1.2/adminer-6.1.2.php" -O %installDirectory%/index.php
+  - wget "https://github.com/vrana/adminer/releases/download/v6.3.4/adminer-6.3.4.php" -O %installDirectory%/index.php
   - wget "https://raw.githubusercontent.com/vrana/adminer/refs/heads/main/designs/pepa-linha/adminer.css" -O %installDirectory%/adminer.css
   - |
     if [[ -d /etc/postgresql/ ]]; then

@@ -61,7 +61,7 @@ installCmdSteps:
   - os db create-user --db-type mysql --db-name 'passbolt_%installUuid%' --username 'passbolt_%installUuid%' --password '%installRandomPassword%' --privileges all
   - usermod -d /app nobody
   - git config --global --add safe.directory %installDirectory%
-  - git clone --branch v5.17.0 --depth 1 https://github.com/passbolt/passbolt_api.git %installDirectory%
+  - git clone --branch v5.19.0 --depth 1 https://github.com/passbolt/passbolt_api.git %installDirectory%
   - /usr/local/lsws/lsphp83/bin/php /usr/local/bin/composer install --working-dir %installDirectory% --no-dev --no-interaction --quiet
   - cp -u %marketplaceCatalogItemAssetsDirPath%/passbolt.default.php %installDirectory%/config/passbolt.php
   - chown -R nobody:nogroup %installDirectory%

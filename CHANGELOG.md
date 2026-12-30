@@ -3,6 +3,34 @@
 ## v2
 ```
 
+# 2026-12-30
+
+chore: sync marketplace fork with upstream v2
+  - Adopts upstream Debian Trixie and Composer advisory fixes, official Joomla, WordPress, and OpenCart downloads, OpenCart upload/ extraction, Evolution API local cache without Redis, and the Umami npm registry pnpm install
+  - Replaces the removed `mariadb:11.4` pin with `mariadb:13.1` in Drupal and Adobe Commerce and keeps the fork PHP and PostgreSQL service pins
+  - Bumps pinned apps to the latest stable upstream tags: Adminer 6.3.4, passbolt_api v5.19.0, Umami v3.5.1, and Uptime Kuma 2.5.14
+  - Preserves the Adminer pgsql PHP 8.5 default pin
+
+# 2026-12-21
+
+fix: repair marketplace installs broken after the Debian Trixie and Composer advisory updates
+  - Drupal and Adobe Commerce use the default MariaDB service because 10.6 is not available on Debian Trixie
+  - Drupal pins `drupal/recommended-project` to major version 11 because Drupal 12 conflicts with the current Drush release
+  - Evolution API uses its local cache and no longer requires the Redis service, whose installer key URL returns 403
+  - Mautic and OpenMage ignore the specific Composer advisory IDs that block their pinned upstream dependency versions during resolution while keeping them visible to `composer audit`; Mautic scopes the policy to a per-install `COMPOSER_HOME` removed on uninstall. Removal review is tracked in #136
+
+fix: replace legacy marketplace asset downloads with official sources
+  - WordPress downloads WP-CLI from the official wp-cli/builds GitHub raw URL
+  - Joomla downloads the pinned 5.4.12 full package from the official joomla/joomla-cms GitHub release
+  - OpenCart downloads the pinned 4.1.0.4 release from the official opencart/opencart GitHub release and extracts its root upload/ directory
+
+fix: allow the Vaimo composer-patches plugin during OpenMage install
+  - OpenMage 20.x requires vaimo/composer-patches; Composer blocked it without an allow-plugins entry
+
+fix: install Umami pnpm from the npm registry
+  - The mise aqua backend called the unauthenticated GitHub API and hit a 403 rate limit in CI
+  - Global npm install pins pnpm 12.3.4 without GitHub API calls
+
 # 2026-10-21
 
 feat(adminer): update to 6.1.2 and enable the pgsql module on PHP 8.2

@@ -13,7 +13,7 @@ mappings:
     targetValue: node
 installCmdSteps:
   - git config --global --add safe.directory %installDirectory%
-  - git clone --branch 2.5.6 --depth 1 https://github.com/louislam/uptime-kuma.git %installDirectory%
+  - git clone --branch 2.5.14 --depth 1 https://github.com/louislam/uptime-kuma.git %installDirectory%
   - echo 'UPTIME_KUMA_DB_TYPE=sqlite' >%installDirectory%/.env
   - cd %installDirectory% && mise x node@24 -- npm run setup
   - chown -R nobody:nogroup %installDirectory%
