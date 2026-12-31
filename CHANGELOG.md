@@ -7,7 +7,7 @@
 
 chore: sync marketplace fork with upstream v2
   - Adopts upstream Debian Trixie and Composer advisory fixes, official Joomla, WordPress, and OpenCart downloads, OpenCart upload/ extraction, Evolution API local cache without Redis, and the Umami npm registry pnpm install
-  - Replaces the removed `mariadb:11.4` pin with `mariadb:13.1` in Drupal and Adobe Commerce and keeps the fork PHP and PostgreSQL service pins
+  - Replaces the removed `mariadb:11.4` pin with `mariadb:12.3` (LTS default) in Drupal and Adobe Commerce and keeps the fork PHP and PostgreSQL service pins
   - Bumps pinned apps to the latest stable upstream tags: Adminer 6.3.4, passbolt_api v5.19.0, Umami v3.5.1, and Uptime Kuma 2.5.14
   - Preserves the Adminer pgsql PHP 8.5 default pin
 
